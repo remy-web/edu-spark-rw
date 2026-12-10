@@ -17,7 +17,7 @@ const Footer = () => {
       <footer className="border-t bg-card/30 backdrop-blur-sm mt-auto">
         <div className="container mx-auto px-4 py-4">
           <p className="text-center text-xs text-muted-foreground">
-            Rwanda Education Platform © 2025 • Developed by Vincent De Paul N. • Project: Edu-Spark RW • Contact: +250786640904
+            Rwanda Education Platform © 2026 • Developed by Nshimiyimana Innocent • Project: Edu-Spark RW • Contact: 0786473973
           </p>
           <div className="flex justify-center gap-4 mt-2">
             <button
@@ -84,7 +84,7 @@ const Footer = () => {
           <div className="mt-4">
             <p className="text-sm text-muted-foreground">
               We collect only minimal data required to personalize learning. Data is never sold or shared. 
-              Users can request data deletion by contacting +250786640904.
+              Users can request data deletion by contacting 0786473973.
             </p>
           </div>
         </DialogContent>
