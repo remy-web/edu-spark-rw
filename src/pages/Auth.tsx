@@ -97,6 +97,7 @@ const Auth = () => {
           emailRedirectTo: redirectUrl,
           data: {
             full_name: validated.data.fullName,
+            admin_request: formData.get("adminRequest") === "on" ? "true" : "false",
           },
         },
       });
@@ -425,6 +426,12 @@ const Auth = () => {
                     <option value="Secondary 2">Secondary 2</option>
                     <option value="Secondary 3">Secondary 3</option>
                   </select>
+                </div>
+                <div className="flex items-start gap-2 rounded-md border p-3">
+                  <input id="signup-admin-request" name="adminRequest" type="checkbox" className="mt-1 h-4 w-4" />
+                  <Label htmlFor="signup-admin-request" className="text-sm font-normal leading-snug">
+                    I'm a teacher — request administrator access (an existing administrator must approve it)
+                  </Label>
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Creating account..." : "Create Account"}

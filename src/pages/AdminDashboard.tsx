@@ -12,6 +12,7 @@ import REBMaterialsTab from "@/components/REBMaterialsTab";
 import AnalyticsDashboard from "@/components/AnalyticsDashboard";
 import AIChat from "@/components/AIChat";
 import Footer from "@/components/Footer";
+import AdminRequestsSection from "@/components/AdminRequestsSection";
 
 interface Statistics {
   education_level: string;
@@ -171,6 +172,10 @@ const AdminDashboard = () => {
           <div className="grid gap-6 md:grid-cols-2 mt-8">
             <FileUploadSection />
             <ReferralCodeSection />
+          </div>
+
+          <div className="mt-8">
+            <AdminRequestsSection />
           </div>
 
           <Card className="mt-8">
