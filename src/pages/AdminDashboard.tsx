@@ -13,8 +13,10 @@ import AnalyticsDashboard from "@/components/AnalyticsDashboard";
 import AIChat from "@/components/AIChat";
 import Footer from "@/components/Footer";
 import AdminRequestsSection from "@/components/AdminRequestsSection";
+import SchoolRegistration from "@/components/SchoolRegistration";
 
 interface Statistics {
+  id: string;
   education_level: string;
   enrolled_count: number;
   school_name: string;
@@ -25,10 +27,10 @@ const AdminDashboard = () => {
   const [statistics, setStatistics] = useState<Statistics[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalStudents, setTotalStudents] = useState(0);
+  const [statisticsError, setStatisticsError] = useState(false);
 
   useEffect(() => {
     checkAuth();
-    fetchStatistics();
   }, []);
 
   const checkAuth = async () => {
@@ -48,14 +50,18 @@ const AdminDashboard = () => {
     if (roleData?.role !== "admin") {
       toast.error("Access denied. Admin privileges required.");
       navigate("/");
+      return;
     }
+    await fetchStatistics();
   };
 
   const fetchStatistics = async () => {
+    setStatisticsError(false);
     try {
       const { data, error } = await supabase
         .from("student_statistics")
-        .select("*")
+        .select("id, education_level, enrolled_count, school_name")
+        .not("school_id", "is", null)
         .order("education_level");
 
       if (error) throw error;
@@ -64,6 +70,7 @@ const AdminDashboard = () => {
       const total = data?.reduce((sum, stat) => sum + stat.enrolled_count, 0) || 0;
       setTotalStudents(total);
     } catch (error: any) {
+      setStatisticsError(true);
       toast.error("Failed to load statistics");
     } finally {
       setLoading(false);
@@ -93,14 +100,22 @@ const AdminDashboard = () => {
 
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-6">
-          <div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
             <h2 className="text-3xl font-bold mb-2">Student Enrollment Overview</h2>
             <p className="text-muted-foreground">
-              Real-time statistics from participating schools
+              Enrollment from registered schools
             </p>
+            </div>
+            <SchoolRegistration onRegistered={fetchStatistics} />
           </div>
 
-          {loading ? (
+          {statisticsError ? (
+            <div role="alert" className="flex flex-wrap items-center gap-3 text-destructive">
+              Unable to load enrollment figures.
+              <Button variant="outline" onClick={fetchStatistics}>Retry</Button>
+            </div>
+          ) : loading ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((i) => (
                 <Card key={i} className="animate-pulse">
@@ -119,7 +134,7 @@ const AdminDashboard = () => {
                         Total Enrolled Students
                       </CardTitle>
                       <CardDescription className="text-primary-foreground/80">
-                        Across all levels
+                        Across registered schools and levels
                       </CardDescription>
                     </div>
                     <Users className="h-8 w-8 opacity-75" />
@@ -132,7 +147,7 @@ const AdminDashboard = () => {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {statistics.map((stat) => (
-                  <Card key={stat.education_level} className="shadow-md hover:shadow-lg transition-shadow">
+                  <Card key={stat.id} className="shadow-md hover:shadow-lg transition-shadow">
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <div>
@@ -154,18 +169,19 @@ const AdminDashboard = () => {
                           <div 
                             className="h-full bg-gradient-secondary rounded-full transition-all"
                             style={{ 
-                              width: `${(stat.enrolled_count / totalStudents) * 100}%` 
+                              width: `${totalStudents ? (stat.enrolled_count / totalStudents) * 100 : 0}%` 
                             }}
                           />
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          {((stat.enrolled_count / totalStudents) * 100).toFixed(1)}% of total
+                          {(totalStudents ? (stat.enrolled_count / totalStudents) * 100 : 0).toFixed(1)}% of total
                         </p>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
+              {statistics.length === 0 && <p className="text-muted-foreground">No schools registered yet.</p>}
             </>
           )}
 

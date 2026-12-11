@@ -181,12 +181,35 @@ export type Database = {
         }
         Relationships: []
       }
+      schools: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       student_statistics: {
         Row: {
           education_level: string
           enrolled_count: number
           id: string
           last_updated: string | null
+          school_id: string | null
           school_name: string
         }
         ComputedFields: never
@@ -195,6 +218,7 @@ export type Database = {
           enrolled_count?: number
           id?: string
           last_updated?: string | null
+          school_id?: string | null
           school_name: string
         }
         Update: {
@@ -202,9 +226,18 @@ export type Database = {
           enrolled_count?: number
           id?: string
           last_updated?: string | null
+          school_id?: string | null
           school_name?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "student_statistics_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       study_guides: {
         Row: {
@@ -306,6 +339,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      register_school: {
+        Args: { enrollments: Json; school_name_input: string }
+        Returns: string
       }
       review_admin_request: {
         Args: { _approve: boolean; _request_id: string }
