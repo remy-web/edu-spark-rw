@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GraduationCap, Users, BookOpen, MessageSquare, BarChart3, MessageCircle, QrCode } from "lucide-react";
-import supportQR from "@/assets/support-qr.png";
+import supportQR from "@/assets/support-whatsapp-2026.png.asset.json";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -201,7 +201,7 @@ const Index = () => {
               <CardContent className="flex flex-col items-center gap-6 pb-8">
                 <Button 
                   size="lg" 
-                  onClick={() => window.open('https://wa.link/e12pas', '_blank')}
+                  onClick={() => window.open('https://wa.link/2s6ivn', '_blank')}
                   className="shadow-lg"
                 >
                   <MessageCircle className="mr-2 h-5 w-5" />
@@ -214,7 +214,7 @@ const Index = () => {
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-md">
                     <img 
-                      src={supportQR} 
+                      src={supportQR.url}
                       alt="WhatsApp Support QR Code" 
                       className="w-48 h-48 object-contain"
                     />

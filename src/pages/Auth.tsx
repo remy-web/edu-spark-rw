@@ -98,6 +98,7 @@ const Auth = () => {
           data: {
             full_name: validated.data.fullName,
             admin_request: formData.get("adminRequest") === "on" ? "true" : "false",
+            education_level: educationLevel,
           },
         },
       });
@@ -105,23 +106,8 @@ const Auth = () => {
       if (signUpError) throw signUpError;
 
       if (authData.user) {
-        // Add user role
-        const { error: roleError } = await supabase
-          .from("user_roles")
-          .insert({ user_id: authData.user.id, role: validated.data.role });
-
-        if (roleError) throw roleError;
-
-        // Update profile with education level
-        if (educationLevel) {
-          const { error: profileError } = await supabase
-            .from("profiles")
-            .update({ education_level: educationLevel })
-            .eq("id", authData.user.id);
-
-          if (profileError) console.error("Failed to update education level:", profileError);
-        }
-
+        // The signup trigger initializes the profile, student role, and approval request.
+        // Email verification may leave this browser without an authenticated session.
         toast.success("Account created successfully! Please check your email to verify your account.");
         setVerificationEmail(validated.data.email);
         setShowVerificationReminder(true);
