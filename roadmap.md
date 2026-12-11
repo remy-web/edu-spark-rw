@@ -2,4 +2,4 @@
 
 - [x] Fix teacher signup initialization without weakening administrator approval.
 - [x] Replace the home-page WhatsApp link and QR picture.
-- [ ] Verify signup behavior and home-page support controls.
+- [x] Verify session-free signup regressions, new-account student role, and home-page support controls; actual teacher email verification remains unverified because the test address was rejected.
